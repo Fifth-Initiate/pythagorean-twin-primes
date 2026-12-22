@@ -41,9 +41,10 @@ const isPrime = [false,false];            // sieve on the fly
 function step() {
   // extend sieve
   while (isPrime.length <= n) {
+    const candidate = isPrime.length;
     isPrime.push(true);
-    for (let i = 2; i*i < isPrime.length; i++)
-      if (isPrime.length % i === 0) { isPrime[isPrime.length-1] = false; break; }
+    for (let i = 2; i*i <= candidate; i++)
+      if (candidate % i === 0) { isPrime[candidate] = false; break; }
   }
 
   if (isPrime[n]) {
